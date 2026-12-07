@@ -99,6 +99,7 @@ h3 { font-size: clamp(1.68rem, 3vw, 2.3rem); letter-spacing: -.045em; line-heigh
 
 .plan-section { background: #e9ede4; }
 .plan-heading { margin-bottom: 1.8rem; }
+.stay-times { display: block; margin-top: .55rem; color: var(--ink); font-weight: 650; }
 .planner { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .92fr); overflow: hidden; border: 1px solid #d7dfd3; border-radius: .8rem; background: var(--white); box-shadow: 0 15px 40px #263e310c; }
 .planner-fields, .planner-summary { min-width: 0; padding: clamp(1.25rem, 3.5vw, 3rem); }
 .field-group { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -143,7 +144,7 @@ h3 { font-size: clamp(1.68rem, 3vw, 2.3rem); letter-spacing: -.045em; line-heigh
 .site-footer { border-top: 1px solid var(--line); background: #f0f0e8; padding-block: 1.45rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 1.75rem; }
 .site-footer p { color: #515e52; font-size: .87rem; }
-.site-footer nav { display: flex; gap: 1.3rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; }
 
 .policy { max-width: 780px; }
 .policy h1 { margin-top: .65rem; font-size: clamp(3rem, 7vw, 5.1rem); letter-spacing: -.065em; line-height: 1.05; }
