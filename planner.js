@@ -10,7 +10,7 @@ const summaryAccessRow = document.querySelector('#summary-access-row');
 const roomNote = document.querySelector('#room-note');
 
 const roomTypes = {
-  single: { name: 'Single Room', guests: 1 },
+  single: { name: 'Single Room', guests: 1, maxGuests: 2 },
   double: { name: 'Double Room', guests: 2 },
   family: { name: 'Family Room', guests: 4 },
 };
@@ -93,9 +93,9 @@ function refreshSummary() {
   summaryAccessRow.hidden = !stepFree.checked;
 
   let note = '';
-  if (selected && guestCount > selected.guests * roomCount) {
+  if (selected && guestCount > (selected.maxGuests ?? selected.guests) * roomCount) {
     note = suggestion
-      ? `The usual capacity for this choice is lower. Consider ${suggestion}, or ask about options for your group.`
+      ? `This room choice cannot fit everyone in your group. Consider ${suggestion}, or ask about options for your group.`
       : 'Ask about extra guests or splitting your group across more rooms.';
   } else if (!selected && !suggestion) {
     note = 'Ask HEEMSTEDE how best to arrange rooms for your group.';
