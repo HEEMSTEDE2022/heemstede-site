@@ -5,14 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f1">
   <title>HEEMSTEDE Shillong | A quiet stay in Motinagar</title>
-  <meta name="description" content="Stay in a quiet residential neighbourhood near the Motinagar Reserved Forest hills in Shillong. Explore HEEMSTEDE rooms and enquire directly on WhatsApp. Step-free rooms are available.">
+  <meta name="description" content="Discover HEEMSTEDE Shillong in peaceful Motinagar. Browse real property photos, book online with live rates and availability, or enquire on WhatsApp.">
   <meta property="og:title" content="HEEMSTEDE · Shillong">
   <meta property="og:description" content="A quiet stay near the Motinagar Reserved Forest hills. Explore rooms and plan your enquiry.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="planner.js?v=2" defer></script>
+  <style>
+    .booking-bar { display:none; }
+    .hero-actions .button-whatsapp, .button-whatsapp { background:#087840; color:#fff; border-color:#087840; }
+    .button-whatsapp:hover { background:#065e33; }
+    .booking-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .booking-option { display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; padding:clamp(1.15rem,3vw,2.4rem); background:var(--white); border:1px solid var(--line); border-radius:.85rem; }
+    .booking-option p { color:var(--muted); margin-bottom:.35rem; }
+    .booking-option .button { margin-top:auto; width:100%; min-height:50px; }
+    .booking-source { margin-top:1.1rem; color:var(--muted); font-size:.9rem; }
+    .room-photo-grid a { overflow:hidden; }
+    .room-photo-grid span { padding:.7rem .8rem; }
+    .rooms-section .section-heading { margin-bottom:1.35rem; }
+    .room-photos { margin-top:0; }
+    .room-cta { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; margin-top:1.25rem; }
+    .room-cta .button { min-height:50px; }
+    @media(max-width:760px) {
+      body { padding-bottom:calc(80px + env(safe-area-inset-bottom,0px)); }
+      .hero-inner { padding-top:1.65rem; padding-bottom:1.65rem; }
+      .hero h1 { font-size:clamp(2.65rem,10vw,4rem); line-height:1.02; }
+      .hero-place { margin-bottom:.75rem; }
+      .hero-description { margin-top:.75rem; font-size:1rem; line-height:1.5; }
+      .hero-photo { grid-row:1; min-height:clamp(190px,52vw,310px); }
+      .hero-photo img { object-position:center 48%; }
+      .hero-photo figcaption { bottom:.55rem; right:.55rem; }
+      .hero-photo figcaption a { font-size:.78rem; padding:.35rem .55rem; }
+      .hero-actions { margin-top:1rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+      .hero-actions .button { padding:.65rem .4rem; font-size:.86rem; }
+      .section { padding-block:2.4rem; }
+      .section-heading h2, .location-copy h2 { font-size:clamp(2.2rem,8.5vw,3.1rem); }
+      .room-photo-grid { display:grid; grid-auto-flow:column; grid-auto-columns:76%; grid-template-columns:none; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:2px; padding:2px 2px .6rem; gap:.7rem; }
+      .room-photo-grid a { scroll-snap-align:start; }
+      .room-cta .button { flex:1 1 135px; }
+      .booking-options { grid-template-columns:1fr; gap:.75rem; }
+      .booking-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; position:fixed; inset:auto 0 0; z-index:5; padding:.55rem max(.65rem,env(safe-area-inset-right,0px)) calc(.55rem + env(safe-area-inset-bottom,0px)) max(.65rem,env(safe-area-inset-left,0px)); background:var(--white); border-top:1px solid var(--line); box-shadow:0 -4px 18px #1c332819; }
+      .booking-bar .button { min-height:50px; padding:.45rem .3rem; font-size:clamp(.8rem,3.6vw,.94rem); }
+    }
+    @media(max-width:365px) { .hero-actions .icon, .booking-bar .icon { width:1em; height:1em; } .hero-actions .button { font-size:.78rem; } .site-nav { gap:.55rem; } .site-nav a { font-size:.82rem; } }
+  </style>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -55,7 +92,7 @@
         <span class="brand-text"><span class="brand-name">HEEMSTEDE</span><span class="brand-place">Shillong</span></span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#rooms">Rooms</a><a href="photos.html">Photos</a><a href="#plan">Plan a stay</a><a href="#location">Location</a>
+        <a href="#rooms">Rooms</a><a href="photos.html">Photos</a><a href="#plan">Book a stay</a><a href="#location">Location</a>
       </nav>
       <a class="button button-header" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20enquire%20about%20a%20stay%20in%20Shillong." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</a>
     </div>
@@ -69,8 +106,8 @@
           <h1 id="hero-title">A quiet stay<br>by the forest.</h1>
           <p class="hero-description">Stay in a quiet residential neighbourhood in Shillong, a short walk from the Motinagar Reserved Forest hills.</p>
           <div class="hero-actions">
-            <a class="button button-light" href="#plan"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Plan your stay</a>
-            <a class="button button-outline-light" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20enquire%20about%20a%20stay%20in%20Shillong." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Book on WhatsApp</a>
+            <a class="button button-whatsapp" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp booking</a>
+            <a class="button button-light" href="https://booking.heemstede.in/"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book online</a>
           </div>
         </div>
       </div>
@@ -91,81 +128,38 @@
     <section id="rooms" class="wrap section rooms-section" aria-labelledby="rooms-title">
       <div class="section-heading">
         <div><p class="eyebrow">Rooms</p><h2 id="rooms-title">Find your room</h2></div>
-        <p>Explore room types for solo trips, stays for two, and family visits.</p>
-      </div>
-      <div class="room-grid">
-        <article class="room-card">
-          <div class="room-card-top"><span class="room-icon one"><svg class="icon" aria-hidden="true"><use href="#i-single"/></svg></span><span class="occupancy">1–2 guests</span></div>
-          <h3>Single Room</h3><p>One double bed, ideal for solo travellers and suitable for up to two guests.</p>
-          <a class="small-button room-link" href="#plan" data-room="single" aria-label="Choose the Single Room">Choose room</a>
-        </article>
-        <article class="room-card">
-          <div class="room-card-top"><span class="room-icon two"><svg class="icon" aria-hidden="true"><use href="#i-double"/></svg></span><span class="occupancy">2 guests</span></div>
-          <h3>Double Room</h3><p>A double room is a good fit for couples or two guests sharing.</p>
-          <a class="small-button room-link" href="#plan" data-room="double" aria-label="Choose the Double Room">Choose room</a>
-        </article>
-        <article class="room-card">
-          <div class="room-card-top"><span class="room-icon three"><svg class="icon" aria-hidden="true"><use href="#i-family"/></svg></span><span class="occupancy">3–4 guests</span></div>
-          <h3>Family Room</h3><p>Two king beds for families and small groups. Ask about options for extra guests.</p>
-          <a class="small-button room-link" href="#plan" data-room="family" aria-label="Choose the Family Room">Choose room</a>
-        </article>
+        <p>Browse real guest-room photos, then see current room types, rates and occupancy options in our online booking engine.</p>
       </div>
       <section class="room-photos" aria-labelledby="room-photos-title">
-        <div class="room-photos-heading"><h3 id="room-photos-title">Room photos</h3><a href="photos.html#room-photos">View the room gallery</a></div>
+        <div class="room-photos-heading"><h3 id="room-photos-title">A look inside</h3><a href="photos.html#room-photos">View the room gallery</a></div>
         <div class="room-photo-grid">
           <a href="photos.html#room-4"><img src="assets/photos/room-4-small.webp" alt="" width="704" height="528" loading="lazy" decoding="async"><span>Room 4</span></a>
           <a href="photos.html#room-5"><img src="assets/photos/room-5-small.webp" alt="" width="704" height="528" loading="lazy" decoding="async"><span>Room 5</span></a>
           <a href="photos.html#room-10"><img src="assets/photos/room-10-small.webp" alt="" width="624" height="832" loading="lazy" decoding="async"><span>Room 10</span></a>
         </div>
       </section>
+      <div class="room-cta"><a class="button button-dark" href="https://booking.heemstede.in/">View rooms &amp; rates</a><a class="button button-whatsapp" href="https://wa.me/917005965300" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </section>
 
     <section id="plan" class="plan-section section" aria-labelledby="plan-title">
       <div class="wrap">
         <div class="section-heading plan-heading">
-          <div><p class="eyebrow">Stay planner</p><h2 id="plan-title" tabindex="-1">Plan your Shillong stay</h2></div>
-          <p>Choose your dates, guests and room preference. We’ll check rates and availability when you enquire on WhatsApp.<span class="stay-times">Check-in from 1:00 PM<br>Check-out by 10:00 AM</span></p>
+          <div><p class="eyebrow">Direct reservations</p><h2 id="plan-title">Book your Shillong stay</h2></div>
+          <p>Choose the booking method that suits you. Both connect you to HEEMSTEDE's reservation system.</p>
         </div>
-        <noscript><p>Message us on <a href="https://wa.me/917005965300" target="_blank" rel="noopener">WhatsApp</a> with your dates, guest count and room preference.</p></noscript>
-        <form id="stay-form" class="planner" hidden>
-          <div class="planner-fields">
-            <fieldset class="field-group">
-              <legend>Travel dates</legend>
-              <div class="fields fields-dates">
-                <label for="arrival">Check-in <input type="date" id="arrival" name="arrival" max="9999-12-30" required></label>
-                <label for="departure">Check-out <input type="date" id="departure" name="departure" max="9999-12-31" required></label>
-              </div>
-            </fieldset>
-            <fieldset class="field-group group-details">
-              <legend>Guests and rooms</legend>
-              <div class="fields fields-guests">
-                <label for="adults">Adults <select id="adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-                <label for="children">Children <select id="children" name="children"><option>0</option><option>1</option><option>2</option></select></label>
-                <label for="rooms-count">Rooms <select id="rooms-count" name="rooms"><option>1</option><option>2</option><option>3</option></select></label>
-              </div>
-            </fieldset>
-            <label class="room-preference" for="preference">Room preference
-              <select id="preference" name="preference">
-                <option value="any">Help me choose</option><option value="single">Single Room</option><option value="double">Double Room</option><option value="family">Family Room</option>
-              </select>
-            </label>
-            <label class="access-check"><input id="step-free" name="step-free" type="checkbox" aria-labelledby="step-free-title" aria-describedby="step-free-help"><span><strong id="step-free-title">Request a step-free room</strong><span id="step-free-help">Step-free rooms are available. Ask us to confirm one for your dates.</span></span></label>
-          </div>
-          <div class="planner-summary">
-            <div class="summary-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
-            <h3>Your enquiry</h3>
-            <dl class="summary-details" aria-live="polite" aria-atomic="true">
-              <div><dt>Dates</dt><dd id="summary-dates">Choose your dates</dd></div>
-              <div><dt>Guests</dt><dd id="summary-guests">2 adults · 1 room</dd></div>
-              <div><dt id="summary-room-label">Suggested room</dt><dd id="summary-room">Double Room</dd></div>
-              <div id="summary-access-row" hidden><dt>Access</dt><dd>Step-free room requested</dd></div>
-            </dl>
-            <p id="room-note" class="room-note" aria-live="polite" hidden></p>
-            <button class="button button-light planner-submit" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Continue to WhatsApp</button>
-            <p class="summary-footnote">Review and send your enquiry in WhatsApp. HEEMSTEDE will confirm availability, rates and booking terms there.</p>
-            <p class="summary-footnote"><a href="booking-policy.html">Booking &amp; House Rules</a></p>
-          </div>
-        </form>
+        <div class="booking-options">
+          <article class="booking-option">
+            <span class="room-icon one"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <h3>Book on WhatsApp</h3><p>Chat with our booking assistant about your dates, guests, room preferences or accessibility needs.</p>
+            <a class="button button-whatsapp" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener">Continue to WhatsApp</a>
+          </article>
+          <article class="booking-option">
+            <span class="room-icon two"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <h3>Book online</h3><p>Choose dates and guests, view current room options and prices, and review the booking terms.</p>
+            <a class="button button-dark" href="https://booking.heemstede.in/">Check availability &amp; book</a>
+          </article>
+        </div>
+        <p class="booking-source">Current rates, availability, occupancy and stay details are provided through our LodgeHog booking service. <a href="booking-policy.html">Booking &amp; House Rules</a></p>
       </div>
     </section>
 
@@ -202,5 +196,9 @@
       <nav aria-label="Footer navigation"><a href="#contact">Contact</a><a href="booking-policy.html">Booking &amp; House Rules</a><a href="privacy.html">Privacy Policy</a></nav>
     </div>
   </footer>
+  <nav class="booking-bar" aria-label="Quick booking">
+    <a class="button button-whatsapp" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</a>
+    <a class="button button-dark" href="https://booking.heemstede.in/"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book Online</a>
+  </nav>
 </body>
 </html>
