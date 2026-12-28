@@ -14,6 +14,19 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     .booking-bar { display:none; }
+    .booking-options { align-items:start; }
+    .date-booking { width:100%; display:grid; gap:.85rem; }
+    .date-booking label { display:grid; gap:.28rem; color:var(--ink); font-size:.87rem; font-weight:650; min-width:0; }
+    .date-booking input, .date-booking select { width:100%; min-width:0; min-height:48px; padding:.6rem .5rem; border:1px solid #bcc9ba; border-radius:.4rem; background:#fffefa; color:var(--ink); font-size:1rem; font-weight:500; }
+    .date-booking .date-pair, .date-booking .guest-pair, .date-booking .children-ages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+    .date-booking fieldset { min-width:0; margin:0; padding:.7rem; border:1px solid var(--line); border-radius:.5rem; display:grid; gap:.65rem; }
+    .date-booking legend { padding:0 .25rem; font-size:.87rem; font-weight:700; }
+    .date-booking .room-configs { display:grid; gap:.65rem; }
+    .date-booking .form-note { font-size:.84rem; line-height:1.45; margin:0; }
+    .date-booking .form-error { background:#fce9e4; color:#85251c; padding:.65rem; border-radius:.4rem; margin:0; font-size:.88rem; }
+    #book-online { scroll-margin-top:1rem; }
+    @media(max-width:365px) { .date-booking .date-pair { grid-template-columns:1fr; } }
+
     .hero-actions .button-whatsapp, .button-whatsapp { background:#087840; color:#fff; border-color:#087840; }
     .button-whatsapp:hover { background:#065e33; }
     .booking-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
@@ -107,7 +120,7 @@
           <p class="hero-description">Stay in a quiet residential neighbourhood in Shillong, a short walk from the Motinagar Reserved Forest hills.</p>
           <div class="hero-actions">
             <a class="button button-whatsapp" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp booking</a>
-            <a class="button button-light" href="https://booking.heemstede.in/"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book online</a>
+            <a class="button button-light" href="#book-online"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book online</a>
           </div>
         </div>
       </div>
@@ -138,7 +151,7 @@
           <a href="photos.html#room-10"><img src="assets/photos/room-10-small.webp" alt="" width="624" height="832" loading="lazy" decoding="async"><span>Room 10</span></a>
         </div>
       </section>
-      <div class="room-cta"><a class="button button-dark" href="https://booking.heemstede.in/">View rooms &amp; rates</a><a class="button button-whatsapp" href="https://wa.me/917005965300" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+      <div class="room-cta"><a class="button button-dark" href="#book-online">View rooms &amp; rates</a><a class="button button-whatsapp" href="https://wa.me/917005965300" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </section>
 
     <section id="plan" class="plan-section section" aria-labelledby="plan-title">
@@ -153,10 +166,21 @@
             <h3>Book on WhatsApp</h3><p>Chat with our booking assistant about your dates, guests, room preferences or accessibility needs.</p>
             <a class="button button-whatsapp" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener">Continue to WhatsApp</a>
           </article>
-          <article class="booking-option">
+          <article id="book-online" class="booking-option" aria-labelledby="online-heading">
             <span class="room-icon two"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-            <h3>Book online</h3><p>Choose dates and guests, view current room options and prices, and review the booking terms.</p>
-            <a class="button button-dark" href="https://booking.heemstede.in/">Check availability &amp; book</a>
+            <h3 id="online-heading">Book online</h3><p>Choose your travel dates and guests here, then see live rooms and rates in our booking engine.</p>
+            <form id="date-booking" class="date-booking" hidden>
+              <div class="date-pair">
+                <label for="arrival">Check-in<input id="arrival" type="date" required></label>
+                <label for="departure">Check-out<input id="departure" type="date" required></label>
+              </div>
+              <label for="room-count">Rooms<select id="room-count"><option value="1">1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option></select></label>
+              <div id="room-configs" class="room-configs"></div>
+              <p class="form-note">For more than three rooms, six adults or two children, please <a href="https://wa.me/917005965300" target="_blank" rel="noopener">contact us on WhatsApp</a>.</p>
+              <p id="booking-error" class="form-error" role="alert" hidden></p>
+              <button class="button button-dark" type="submit">Check live availability</button>
+            </form>
+            <a id="booking-fallback" class="button button-dark" href="https://booking.heemstede.in/">Open booking engine</a>
           </article>
         </div>
         <p class="booking-source">Current rates, availability, occupancy and stay details are provided through our LodgeHog booking service. <a href="booking-policy.html">Booking &amp; House Rules</a></p>
@@ -198,7 +222,96 @@
   </footer>
   <nav class="booking-bar" aria-label="Quick booking">
     <a class="button button-whatsapp" href="https://wa.me/917005965300?text=Hello%20HEEMSTEDE%2C%20I%27d%20like%20to%20book%20a%20stay." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</a>
-    <a class="button button-dark" href="https://booking.heemstede.in/"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book Online</a>
+    <a class="button button-dark" href="#book-online"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Book Online</a>
   </nav>
+  <script>
+    (() => {
+      const form = document.getElementById('date-booking');
+      const arrival = document.getElementById('arrival');
+      const departure = document.getElementById('departure');
+      const roomCount = document.getElementById('room-count');
+      const configs = document.getElementById('room-configs');
+      const error = document.getElementById('booking-error');
+      const fallback = document.getElementById('booking-fallback');
+
+      function todayInShillong() {
+        const parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+        const part = type => parts.find(p => p.type === type).value;
+        return [part('year'), part('month'), part('day')].join('-');
+      }
+      function nextDay(value) {
+        const d = new Date(value + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + 1);
+        return d.toISOString().slice(0,10);
+      }
+      function syncDates() {
+        arrival.min = todayInShillong();
+        departure.min = nextDay(arrival.value && arrival.value >= arrival.min ? arrival.value : arrival.min);
+        if (departure.value && departure.value < departure.min) departure.value = '';
+      }
+      function options(min,max,selected) {
+        return Array.from({length:max-min+1}, (_,i) => {
+          const n = i+min;
+          return '<option value="' + n + '"' + (n === selected ? ' selected' : '') + '>' + n + '</option>';
+        }).join('');
+      }
+      function readRooms() {
+        return Array.from(configs.querySelectorAll('fieldset'), room => ({
+          adults: Number(room.querySelector('.adults').value),
+          children: Number(room.querySelector('.children').value),
+          childAges: Array.from(room.querySelectorAll('.age'), age => age.value === '' ? null : Number(age.value))
+        }));
+      }
+      function renderAges(room, previous) {
+        const count = Number(room.querySelector('.children').value);
+        const ages = room.querySelector('.children-ages');
+        ages.innerHTML = Array.from({length:count}, (_,i) => {
+          const old = previous[i] ?? null;
+          return '<label>Child ' + (i+1) + ' age<select required class="age"><option value="">Select age</option>' + options(0,17,old) + '</select></label>';
+        }).join('');
+        ages.hidden = count === 0;
+      }
+      function renderRooms() {
+        const previous = readRooms();
+        const count = Number(roomCount.value);
+        configs.innerHTML = Array.from({length:count}, (_,i) => {
+          const room = previous[i] || {adults:2, children:0, childAges:[]};
+          return '<fieldset><legend>Room ' + (i+1) + '</legend><div class="guest-pair"><label>Adults<select class="adults">' + options(1,6,room.adults) + '</select></label><label>Children<select class="children">' + options(0,2,room.children) + '</select></label></div><div class="children-ages" hidden></div></fieldset>';
+        }).join('');
+        Array.from(configs.querySelectorAll('fieldset')).forEach((room,i) => {
+          renderAges(room, previous[i]?.childAges || []);
+          room.querySelector('.children').addEventListener('change', () => {
+            const ages = Array.from(room.querySelectorAll('.age'), age => age.value === '' ? null : Number(age.value));
+            renderAges(room, ages);
+          });
+        });
+      }
+      function hideError() { error.hidden = true; }
+      arrival.addEventListener('change', syncDates);
+      roomCount.addEventListener('change', renderRooms);
+      form.addEventListener('input', hideError);
+      form.addEventListener('change', hideError);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        syncDates();
+        if (!form.reportValidity()) return;
+        const rooms = readRooms();
+        if (rooms.reduce((n,r) => n+r.adults,0) > 6 || rooms.reduce((n,r) => n+r.children,0) > 2) {
+          error.textContent = 'For larger groups, please contact HEEMSTEDE on WhatsApp.';
+          error.hidden = false;
+          return;
+        }
+        const url = new URL('https://booking.heemstede.in/availability/');
+        url.searchParams.set('checkin', arrival.value);
+        url.searchParams.set('checkout', departure.value);
+        url.searchParams.set('room_configs', JSON.stringify(rooms));
+        window.location.assign(url.href);
+      });
+      syncDates();
+      renderRooms();
+      form.hidden = false;
+      fallback.hidden = true;
+    })();
+  </script>
 </body>
 </html>
